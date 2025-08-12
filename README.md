@@ -30,23 +30,31 @@
 
 ## ⚙️ Configuración de Entorno
 
-Crea un archivo `.env` en la **raíz del proyecto** (al mismo nivel que `docker-compose.yml`). Este es el único archivo de configuración que necesitas.
+Crea un archivo `.env` en la **raíz del proyecto** (al mismo nivel que `docker-compose.yml`). Este archivo centraliza toda la configuración. Las variables clave para Docker son:
+
+-   `STACK_NAME`: Define un nombre único para tu proyecto en Docker. Esto es útil para evitar colisiones si tienes múltiples proyectos corriendo.
+-   `DB_NAME`: Se utiliza para nombrar la base de datos PostgreSQL y también como **prefijo** para los nombres de los contenedores (ej. `Contador-api`, `Contador-db`).
 
 ```env
-# /docker-nestjs/.env
+# /docker-nestjs/.env (Ejemplo de configuración)
 
-# Variables para la inicialización de Docker y para la aplicación NestJS
-DB_PASSWORD=Template-2025
-DB_NAME=TemplateDb
+# --- Configuración del Stack de Docker ---
+# Nombre general para el proyecto en Docker (evita conflictos de nombres)
+STACK_NAME=backend-contaduria
+
+# --- Configuración de la Base de Datos ---
+# Usado para el nombre de la BD y como prefijo para los contenedores (ej: Contador-api, Contador-db)
+DB_NAME=Contador
+DB_PASSWORD=tu-contraseña-segura
 DB_PORT=5432
 DB_USERNAME=postgres
 # Para desarrollo local (API en tu máquina), el host es 'localhost'.
 # Docker Compose lo sobrescribirá a 'db' para la comunicación entre contenedores.
 DB_HOST=localhost
 
-# Otras variables de la aplicación
+# --- Configuración de la Aplicación NestJS ---
 PORT=3001
-JWT_SECRET=cambia-esta-clave-por-una-tuya
+JWT_SECRET=cambia-esta-clave-por-una-tuya-muy-larga
 EMAIL_SENDER=tu-email@gmail.com
 EMAIL_SENDER_PASS=tu-app-password
 
@@ -88,5 +96,3 @@ La API estará disponible en `http://localhost:${PORT}`. Los contenedores se com
 ---
 
 Creado con ❤️ por Héctor Balan — listo para ser reutilizado y adaptado a cualquier proyecto NestJS 2025.
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-plain.svg" width="60" alt="Docker logo" />
-</p>
