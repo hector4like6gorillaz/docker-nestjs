@@ -1,45 +1,60 @@
 # Define los objetivos que no producen archivos para evitar conflictos con archivos del mismo nombre.
-.PHONY: help up down logs clean db-up db-down
+.PHONY: help up-all up-api up-db down down-api down-db logs clean
 
-# Levanta TODOS los contenedores (api, db) en modo detached y reconstruye si es necesario.
-up:
+# --- Comandos para Levantar Servicios ---
+
+up-all:
 	@echo "Levantando todos los servicios (API y DB)..."
 	docker-compose up --build -d
 
-# Detiene y elimina TODOS los contenedores.
-down:
-	@echo "Deteniendo todos los servicios..."
-	docker-compose down
+up-api:
+	@echo "Levantando solo el servicio de la API..."
+	docker-compose up --build -d api
 
-# Muestra los logs de los contenedores en tiempo real.
+up-db:
+	@echo "Levantando solo la base de datos..."
+	docker-compose up -d db
+
+# --- Comandos para Detener Servicios ---
+
+down:
+	@echo "Deteniendo y limpiando todos los servicios (contenedores y volúmenes)..."
+	docker-compose down -v --remove-orphans
+
+down-api:
+	@echo "Deteniendo solo el servicio de la API..."
+	docker-compose stop api
+
+down-db:
+	@echo "Deteniendo solo la base de datos..."
+	docker-compose stop db
+
+# --- Comandos de Utilidad ---
+
 logs:
 	@echo "Mostrando logs..."
 	docker-compose logs -f api db
 
-# Limpieza completa: detiene y elimina contenedores, redes y volúmenes huérfanos.
 clean:
 	@echo "Limpiando entorno Docker (contenedores, redes y volúmenes)..."
 	docker-compose down -v --remove-orphans
 
-# Levanta SOLO el contenedor de la base de datos.
-db-up:
-	@echo "Levantando solo la base de datos..."
-	docker-compose up -d db
-
-# Detiene SOLO el contenedor de la base de datos.
-db-down:
-	@echo "Deteniendo solo la base de datos..."
-	docker-compose stop db
+# --- Ayuda ---
 
 # Ayuda: Muestra los comandos disponibles.
 help:
 	@echo "Comandos de Make disponibles:"
-	@echo "  up         -> Levanta todos los servicios (API y DB)."
-	@echo "  down       -> Detiene todos los servicios."
-	@echo "  logs       -> Muestra los logs de todos los servicios."
-	@echo "  clean      -> Limpieza completa del entorno Docker."
-	@echo "  db-up      -> Levanta solo la base de datos (para desarrollo local)."
-	@echo "  db-down    -> Detiene solo la base de datos."
+	@echo "\n--- Levantar Servicios ---"
+	@echo "  up-all     -> Levanta y construye todos los servicios (API y DB)."
+	@echo "  up-api     -> Levanta solo la API (asume que la DB ya corre)."
+	@echo "  up-db      -> Levanta solo la base de datos."
+	@echo "\n--- Detener Servicios ---"
+	@echo "  down       -> Detiene y elimina TODOS los servicios y volúmenes."
+	@echo "  down-api   -> Detiene solo la API."
+	@echo "  down-db    -> Detiene solo la base de datos."
+	@echo "\n--- Utilidades ---"
+	@echo "  logs       -> Muestra los logs de los servicios en ejecución."
+	@echo "  clean      -> Limpieza completa del entorno (sinónimo de 'down')."
 
 # Establece el comando por defecto para que sea 'help' si no se especifica ninguno.
 .DEFAULT_GOAL := help

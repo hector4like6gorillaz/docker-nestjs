@@ -1,4 +1,4 @@
-name: mi-nestjs-template
+name: ${STACK_NAME}
 
 services:
   # Servicio de la API (Backend)
@@ -35,6 +35,6 @@ services:
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
-    container_name: ${DB_NAME} # ej: TemplateDb
+    container_name: ${DB_NAME}-Db # ej: TemplateDb
     volumes:
       - ./postgres:/var/lib/postgresql/data

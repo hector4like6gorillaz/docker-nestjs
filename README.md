@@ -60,7 +60,7 @@ EMAIL_SENDER_PASS=tu-app-password
 
 ### API Local + DB en Docker (Recomendado para desarrollo)
 
-1.  Levanta solo la base de datos: `make db-up`
+1.  Levanta solo la base de datos: `make up-db`
 2.  Navega a la carpeta del backend: `cd back`
 3.  Inicia la API en modo de desarrollo con Hot Reload: `yarn start:dev`
 
@@ -68,7 +68,7 @@ La API se conectará a la base de datos a través de `localhost:${DB_PORT}`.
 
 ### Todo en Docker (Para pruebas de producción)
 
-1.  Levanta todos los servicios (API y DB) en contenedores: `make up`
+1.  Levanta todos los servicios (API y DB) en contenedores: `make up-all`.
 
 La API estará disponible en `http://localhost:${PORT}`. Los contenedores se comunican entre sí a través de la red interna de Docker.
 
@@ -76,12 +76,14 @@ La API estará disponible en `http://localhost:${PORT}`. Los contenedores se com
 
 | Comando       | Descripción                                                    |
 | :------------ | :------------------------------------------------------------- |
-| `make up`       | Construye y levanta todos los contenedores (API y DB).         |
-| `make down`     | Detiene y elimina todos los contenedores.                      |
+| `make up-all`   | Construye y levanta todos los contenedores (API y DB).         |
+| `make up-api`   | Levanta solo el contenedor de la API (la DB debe estar corriendo). |
+| `make up-db`    | Levanta solo el contenedor de la base de datos.                |
+| `make down`     | Detiene y elimina todos los contenedores y volúmenes.          |
+| `make down-api` | Detiene solo el contenedor de la API.                          |
+| `make down-db`  | Detiene solo el contenedor de la base de datos.                |
 | `make logs`     | Muestra los logs de los contenedores en tiempo real.           |
-| `make clean`    | Realiza una limpieza completa (contenedores, volúmenes, etc.). |
-| `make db-up`    | Levanta solo el contenedor de la base de datos.                |
-| `make db-down`  | Detiene solo el contenedor de la base de datos.                |
+| `make clean`    | Realiza una limpieza completa (sinónimo de `down`).            |
 
 ---
 
