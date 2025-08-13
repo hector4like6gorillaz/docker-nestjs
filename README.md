@@ -15,6 +15,7 @@
 1.  [**🚀 Cómo Empezar**](#-cómo-empezar)
 2.  [**⚙️ Configuración de Entorno**](#️-configuración-de-entorno)
 3.  [**💻 Flujos de Desarrollo**](#-flujos-de-desarrollo)
+    -   [Flujo de Producción (Todo en Docker con Volúmenes Nombrados)](#-flujo-de-producción-todo-en-docker-con-volúmenes-nombrados)
     -   [API Local + DB en Docker (Recomendado para desarrollo)](#api-local--db-en-docker-recomendado-para-desarrollo)
     -   [Todo en Docker (Para pruebas de producción)](#todo-en-docker-para-pruebas-de-producción)
 4.  [**🛠️ Comandos Disponibles (Makefile)**](#️-comandos-disponibles-makefile)
@@ -66,6 +67,15 @@ EMAIL_SENDER_PASS=tu-app-password
 
 ## 💻 Flujos de Desarrollo
 
+### 📦 Flujo de Producción (Todo en Docker con Volúmenes Nombrados)
+
+Este es el modo ideal para desplegar la aplicación en un servidor o en la máquina de un cliente. Utiliza volúmenes nombrados de Docker para la base de datos, asegurando que los datos persistan de forma segura y desacoplada del código fuente.
+
+1.  Asegúrate de que tu archivo `.env` esté configurado para producción.
+2.  Levanta todos los servicios con un solo comando: `make up-prod`.
+
+La API estará disponible en `http://localhost:${PORT}`. Los datos de la base de datos se guardarán en un volumen gestionado por Docker, protegiéndolos contra borrados accidentales del código.
+
 ### API Local + DB en Docker (Recomendado para desarrollo)
 
 1.  Levanta solo la base de datos: `make up-db`
@@ -84,6 +94,9 @@ La API estará disponible en `http://localhost:${PORT}`. Los contenedores se com
 
 | Comando       | Descripción                                                    |
 | :------------ | :------------------------------------------------------------- |
+| `make up-prod`  | **(Producción)** Construye y levanta todos los contenedores con volúmenes nombrados. |
+| `make down-prod`| **(Producción)** Detiene y elimina contenedores y volúmenes de producción. |
+| `make logs-prod`| **(Producción)** Muestra los logs de los contenedores de producción. |
 | `make up-all`   | Construye y levanta todos los contenedores (API y DB).         |
 | `make up-api`   | Levanta solo el contenedor de la API (la DB debe estar corriendo). |
 | `make up-db`    | Levanta solo el contenedor de la base de datos.                |
